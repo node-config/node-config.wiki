@@ -161,7 +161,7 @@ Example:
 console.log('Configuration directory: ' + config.util.getEnv('CONFIG_DIR'));
 ```
 
-## loadFileConfigs(directory)
+## loadFileConfigs(directory, options)
 
 Reads the given directory using the same conventions as the main config directory (including environment variable reading, except for `NODE_CONFIG`) and returns an object with the result.
 
@@ -174,6 +174,19 @@ const ourConfigDir = path.join(__dirname, 'config')
 const baseConfig = config.util.loadFileConfigs(ourConfigDir)
 config.util.setModuleDefaults('MyModule', baseConfig)
 ```
+
+By default, all sources parsed as part of this operations are added to the global list of configuration Sources, despite not being added to the global configuration.
+
+This may, in turn, increase the memory footprint of your application if the utility is called repeatedly. You can disable this behaviour by passing an options object with the `skipConfigSources` flag set to `true`
+
+```js
+import config from 'config'
+const ourConfigDir = path.join(__dirname, 'config')
+const options = { skipConfigSources: true }
+const baseConfig = config.util.loadFileConfigs(ourConfigDir, options)
+config.util.setModuleDefaults('MyModule', baseConfig)
+```
+
 
 ## toObject(config)
 
