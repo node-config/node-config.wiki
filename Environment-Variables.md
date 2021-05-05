@@ -28,6 +28,9 @@ The current value of ```NODE_ENV``` is available in ```config.util.getEnv()```:
 var config = require('config');
 console.log('NODE_ENV: ' + config.util.getEnv('NODE_ENV'));
 ```
+
+Multiple values for NODE_ENV may be provided, separated by a comma. They will be loaded and merged in order ([details](https://github.com/lorenwest/node-config/pull/486)).
+
 ## NODE_CONFIG_ENV
 
 In certain circumstances ```NODE_ENV``` may not be the preferred value for configuration identification. The ```NODE_CONFIG_ENV``` environment variable was introduced with (v1.28.0) which transparently, overrides the value of ```NODE_ENV```.
