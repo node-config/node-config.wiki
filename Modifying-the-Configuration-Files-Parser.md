@@ -8,7 +8,7 @@ Modifying the default parser is done using the following methods:
 - [getFilesOrder](#getfilesorderextension)
 - [setFilesOrder](#setfilesorderordersetfilesorderextension-index)
 
-```
+```js
 const Parser = require('config/parser');
 // Modify using Parser API
 module.exports = Parser;
@@ -17,7 +17,7 @@ module.exports = Parser;
 It may look simple (because it is!) but with it you can define any parser your heart desires.
 
 ### Parser Examples
-```
+```js
 import Parser from 'config/parser';
 
 // coffeescript parser
@@ -54,7 +54,7 @@ Gets the parser of a given `extension`.
 <tr><td>extension</td><td>string</td><td>name of the corresponding file extension</td></tr>
 </table>
 
-```
+```js
 const Parser = require('config/parser');
 const xmlParser = Parser.getParser('xml');
 Parser.setParser('rss', xmlParser);
@@ -86,7 +86,7 @@ order, giving it priority over all other file types in the resolution order, whi
 </td></tr>
 </table>
 
-```
+```js
 const ini = require('ini');
 const Parser = require('config/parser');
 Parser.setParser('ini', (filename, content) => ini.parse(content));
@@ -103,7 +103,7 @@ Returns the entire files order array, unless called with an `extension` argument
 <tr><td>extension</td><td>string</td><td>file extension name</td></tr>
 </table>
 
-```
+```js
 const ini = require('ini');
 const Parser = require('config/parser');
 Parser.getFilesOrder(); // ['js', 'json', 'json5', 'yaml', ... ]
@@ -121,7 +121,7 @@ Sets which extensions will be support by `node-config` (automatically loaded) an
 <tr><td>order</td><td>array</td><td>an array containing file extensions in the desired order of resolution</td></tr>
 </table>
 
-```
+```js
 const Parser = require('config/parser');
 Parser.getFilesOrder(); // ['js', 'json', 'json5', 'yaml', ... ]
 Parser.setFilesOrder(['yaml', 'yml', 'json', 'json5', 'js']);  // file types not present will not be parsed
@@ -136,7 +136,7 @@ module.exports = Parser;
 <tr><td>index</td><td>integer</td><td>an index to move extension to in the files order array</td></tr>
 </table>
 
-```
+```js
 // make sure json5 files are resulted before json files
 Parser.setFilesOrder('json5', Parser.getFilesOrder('json')); 
 ```
