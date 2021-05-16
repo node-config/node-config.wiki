@@ -30,7 +30,7 @@ module.exports = {
 
 Then in `config/production.js`:
 
-```
+```javascript
 module.exports = {
    firstName : "Jane",
    lastName: "Doe",
@@ -58,7 +58,7 @@ Promises or other objects can be included in JavaScript files using the same met
 
 If you'd like to include values from another file in JavaScript, no special syntax is required--the full features of Node.js are already available!
 
-```
+```javascript
 config = {
       // Load credit configs externally
     credit: JSON.parse(fs.readFileSync('./currentCreditPolicy.json'))
