@@ -23,7 +23,7 @@ of the extending objects define the same key, then:
 
 The following example merges the contents of two objects into a new object.
 
-```
+```js
 var newObject = config.util.extendDeep({}, baseObject, anotherObject);
 ```
 
@@ -44,7 +44,7 @@ with the returned object without affecting the input object.
 
 Example:
 
-```
+```js
 var copy = config.util.cloneDeep(fromObject);
 ```
 
@@ -62,7 +62,7 @@ Return true if two objects have equal contents.
 
 Example:
 
-```
+```js
 var customerCopy = config.util.cloneDeep(myCustomer);
 var same = config.util.equalsDeep(myCustomer, customerCopy); // <-- true
 customerCopy.creditLimit = 7000;
@@ -107,7 +107,7 @@ This operation cannot be undone.
 
 Example:
 
-```
+```js
 var a = {hello:'world'};
 config.util.makeImmutable(a);
 a.hello = 'there';
@@ -131,7 +131,7 @@ The property still exists and can be read from and written to, but it won't show
 
 Example:
 
-```
+```js
 var a = {hello:"world'};
 console.log ('Before hiding: ' + JSON.stringify(a));
 config.util.makeHidden(a, 'hello');
@@ -157,7 +157,7 @@ Environment variables that you can inspect include `NODE_ENV`, `CONFIG_DIR`, `NO
 
 Example:
 
-```
+```js
 console.log('Configuration directory: ' + config.util.getEnv('CONFIG_DIR'));
 ```
 
@@ -200,6 +200,6 @@ If config is not provided (`undefined`), the current config object is dumped in 
 <tr><td>(return)</td><td>object</td><td>The cloned config or part of the config</td></tr>
 </table>
 
-```
+```js
 var result = config.util.toObject(config.get('db'));
 ```
