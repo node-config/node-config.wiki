@@ -1,7 +1,7 @@
 ## Config Directory
 
 Node-config reads configuration files in the ```./config``` directory for the running process, typically the application root.  This can be overridden by setting the ```$NODE_CONFIG_DIR``` environment variable to the directory containing your configuration files. It can also be set from node, before loading Node-config:
-```
+```javascript
 process.env["NODE_CONFIG_DIR"] = __dirname + "/configDir/";
 const config = require("config");
 ```
