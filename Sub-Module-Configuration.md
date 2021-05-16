@@ -1,7 +1,7 @@
 Are you the author of a NodeJS [NPM module](http://npmjs.org) that accepts initialization parameters?
 
 If so, and you're following a pattern like this for your module configuration:
-```
+```javascript
 var initParams = {
   param1: "value1",
   param2: 22
@@ -11,7 +11,7 @@ var myModule = new MyModule(initParams);
 ```
 
 Or this:
-```
+```javascript
 MyModule.setDefaults(initParams)
 ```
 
@@ -30,14 +30,14 @@ Here's how it works:
 
 Load node-config at the top of your module like normal, and specify the `SUPPRESS_NO_CONFIG_WARNING` [environment variable](https://github.com/lorenwest/node-config/wiki/Environment-Variables) so applications don't get *No config files* warnings if they aren't using node-config.
 
-```
+```javascript
 process.env.SUPPRESS_NO_CONFIG_WARNING = 'y';
 var config = require('config');
 ```
 
 Then do something like this where your configurations are passed in by the app:
 
-```
+```javascript
 function myModuleConstructor(configs) {
 
   var myDefaultConfigs = {
@@ -53,7 +53,7 @@ function myModuleConstructor(configs) {
 
 Then use the config object as usual to access configurations within your module:
 
-```
+```javascript
 console.log('My module config param1: ' + config.get('MyModule.param1'));
 ```
 
