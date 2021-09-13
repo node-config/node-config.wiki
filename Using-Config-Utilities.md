@@ -158,7 +158,7 @@ Environment variables that you can inspect include `NODE_ENV`, `NODE_CONFIG_DIR`
 Example:
 
 ```js
-console.log('Configuration directory: ' + config.util.getEnv('CONFIG_DIR'));
+console.log('Configuration directory: ' + config.util.getEnv('NODE_CONFIG_DIR'));
 ```
 
 ## loadFileConfigs(directory, options)
