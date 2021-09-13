@@ -146,7 +146,7 @@ Get the current value of a config environment variable
 This method returns the value of the specified config environment variable,
 including any defaults or overrides.
 
-Environment variables that you can inspect include `NODE_ENV`, `CONFIG_DIR`, `NODE_CONFIG`,
+Environment variables that you can inspect include `NODE_ENV`, `NODE_CONFIG_DIR`, `NODE_CONFIG`,
 `HOSTNAME`, `NODE_APP_INSTANCE`, and others listed in the [environment variables](https://github.com/lorenwest/node-config/wiki/Environment-Variables) wiki page.
 
 <table>
