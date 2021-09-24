@@ -194,4 +194,6 @@ To enable custom environment variables, create a configuration file, `config/cus
 For `ADMIN_ACCS` it will try to parse the found environment variable according to the specified format in `__format` and _extend_ the values for `Customer.settings.adminAccounts`. 
 Empty environment variables are ignored, and their mappings have no effect on your config.
 
+The available `__format` types: `js`, `cjs`, `ts`, `json`, `json5`, `hjson`, `toml`, `coffee`, `iced`, `yaml`, `yml`, `cson`, `properties`, `xml`, `boolean`, `number`.
+
 **Precedence**: Custom environment variables override all configuration files, including `local.json`. Only command line options take precedence over them.
