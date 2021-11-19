@@ -31,3 +31,5 @@
 * [Plugins](https://github.com/lorenwest/node-config/wiki/Plugins)
 
 * [Runtime config for testing](https://github.com/lorenwest/node-config/wiki/Altering-configuration-values-for-testing-at-runtime)
+
+* [Use node-config with TypeScript](https://github.com/funny-bytes/node-config-typescript-example)
