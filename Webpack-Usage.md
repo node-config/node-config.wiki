@@ -105,9 +105,9 @@ module.exports = {
 ```
 
 # Option 6
-Install the [node-config-webpack](https://www.npmjs.com/package/node-config-webpack) package and put the following in `webpack.config.js`:
+Install the [node-config-webpack](https://www.npmjs.com/package/node-config-webpack) package for use in webpack.
 
-## Usage
+### Usage
 Your typical usage will replace the config module with an environment specific override. For this usage, just import the plugin and add it to webpack. 
 
 _webpack.config.js_
@@ -124,9 +124,9 @@ module.exports = {
 }
 ```
 
-## NodeConfigWebpack Options
+#### NodeConfigWebpack Options
 
-### Env
+##### Env
 This option will inject your environment configuration into `process.env` automatically. NOTE: To use this option, config should all be root level items. Additionally all key values will be coerced into uppercase to match process.env convention.
 
 _webpack.config.js_
@@ -150,7 +150,7 @@ _Example_:
 console.log('Configuration version is', process.env.VERSION);
 ```
 
-### Constant
+##### Constant
 This option will inject your environment configuration into a global `CONFIG` variable. No coercion will be done to the generated config.
 
 _webpack.config.js_
