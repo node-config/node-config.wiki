@@ -14,7 +14,7 @@ You can access all fields, including nested fields, under the `CONFIG` object in
 This approach *does* work in Webpack 3, but it inserts your *entire* config object wherever it is referenced. This is not recommended.
 
 # Option 2
-Install the [node-config-webpack](https://github.com/arthanzel/node-config-webpack) package and put the following in `webpack.config.js`:
+Install the [config-webpack](https://github.com/arthanzel/node-config-webpack) package and put the following in `webpack.config.js`:
 
 ```javascript
 const ConfigWebpackPlugin = require("config-webpack");
@@ -104,3 +104,72 @@ module.exports = {
 };
 ```
 
+# Option 6
+Install the [node-config-webpack](https://www.npmjs.com/package/node-config-webpack) package and put the following in `webpack.config.js`:
+
+## Usage
+Your typical usage will replace the config module with an environment specific override. For this usage, just import the plugin and add it to webpack. 
+
+_webpack.config.js_
+```javascript
+const NodeConfigWebpack = require('node-config-webpack');
+
+module.exports = {
+  entry: [
+    './src/index.js'
+  ],
+  plugins: [
+    new NodeConfigWebpack()
+  ]
+}
+```
+
+## NodeConfigWebpack Options
+
+### Env
+This option will inject your environment configuration into `process.env` automatically. NOTE: To use this option, config should all be root level items. Additionally all key values will be coerced into uppercase to match process.env convention.
+
+_webpack.config.js_
+```javascript
+const NodeConfigWebpack = require('node-config-webpack');
+
+module.exports = {
+  entry: [
+    './src/index.js'
+  ],
+  plugins: [
+    new NodeConfigWebpack({
+      env: true,
+    })
+  ]
+}
+```
+
+_Example_:
+```javascript
+console.log('Configuration version is', process.env.VERSION);
+```
+
+### Constant
+This option will inject your environment configuration into a global `CONFIG` variable. No coercion will be done to the generated config.
+
+_webpack.config.js_
+```javascript
+const NodeConfigWebpack = require('node-config-webpack');
+
+module.exports = {
+  entry: [
+    './src/index.js'
+  ],
+  plugins: [
+    new NodeConfigWebpack({
+      constant: true,
+    })
+  ]
+}
+```
+
+_Example_:
+```javascript
+console.log('Configuration version is', CONFIG.version);
+```
