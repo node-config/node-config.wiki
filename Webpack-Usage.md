@@ -227,7 +227,8 @@ _Example_:
 console.log('Configuration version is', customValue.version);
 ```
 
-## Known Conflicts
+**Known Conflicts**
+
 If you are using [webpack-node-externals](https://github.com/liady/webpack-node-externals) in your webpack configuration, add `config` to the allowlist. This will allow `node-config-webpack` to work as expected.
 
 _Example_:
