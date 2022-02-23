@@ -1,6 +1,6 @@
 This sample uses `mock-require` to alter values in the require cache and `import-fresh` to make sure the objects in the require cache are the newer versions. Testing library is `Lab` (Hapi.js ecosystem). 
 
-```
+```js
 const mockRequire = require("mock-require");
 const importFresh = require("import-fresh");
 
