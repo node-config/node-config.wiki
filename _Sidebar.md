@@ -1,3 +1,1 @@
-Network setting
-Internet setting
-Phone setting
+https://github.com/lorenwest/node-config/wiki
