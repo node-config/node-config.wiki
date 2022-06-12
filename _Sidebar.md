@@ -1,1 +1,1 @@
-https://github.com/lorenwest/node-config/wiki
+https://github.com/spoonknife/node-config/wiki
