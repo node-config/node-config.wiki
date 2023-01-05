@@ -189,8 +189,6 @@ To enable custom environment variables, create a configuration file, `config/cus
 }
 ```
 
-DOES IT EVENT WORK?
-
 ...would cause `node-config` to check for the environment variables `PROD_SERVER` and `CR_ID`. If they exist, they would _override_ the values for `Customer.dbConfig.host`, and `Customer.credit.initialDays` in your configuration.
  
 (New as of 3.3.6) For `ADMIN_ACCS` it will try to parse the found environment variable according to the specified format in `__format` and _extend_ the values for `Customer.settings.adminAccounts`. 
