@@ -21,4 +21,4 @@ This could also indicate a problem with specifying your [configuration directory
 
 Files named `default` and `local` have a special place in the config loading order. Since we also support files simply named after `NODE_ENV` we can't be sure whether a file named `default` or `local` was meant be represent one of these special files, or after your NODE_ENV. Without Strict Mode, these files could end up being loaded _twice_ in the load order which is probably not what you want.
 
-
+Therefore, please avoid setting NODE_ENV to the value 'local' or 'default'. It is better to use e.g. NODE_ENV=myhost and myhost.json as config.
