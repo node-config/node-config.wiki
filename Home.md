@@ -1,4 +1,4 @@
-## Wiki Pages.
+## Wiki Pages
 * [Configuration Files](https://github.com/lorenwest/node-config/wiki/Configuration-Files) - Managing configuration files for your application
   * [Special Features for JavaScript Config Files](https://github.com/lorenwest/node-config/wiki/Special-features-for-JavaScript-configuration-files)
 
