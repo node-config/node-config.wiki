@@ -41,7 +41,7 @@ Because the resolution of `fullName` is deferred, it would resolve to refer to t
 
 The use of [ECMAScript 5 getters](http://javascriptplayground.com/blog/2013/12/es5-getters-setters/) in JavaScript configurations is not supported.  Using deferred configuration values is the recommended alternative.
 
-## Using promises, process.stdout and other objects in JavaScript config files
+## Using process.stdout and other objects in JavaScript config files
 
 There may be instances where you would like to place a complex object like `process.stdout` into your configuration file, e.g. logging configuration. But node-config achieves its useful functionality by modifying the config object prototypes then making them immutable - not ideal for `process.stdout`! But you can still achieve the goal by using the `raw` functionality like so:
 ```javascript
@@ -52,7 +52,11 @@ module.exports = {
 };
 ```
 
-Promises or other objects can be included in JavaScript files using the same method.
+## Promises and async functions
+
+If you would like to resolve a config value asychronously, see [asyncConfig](https://github.com/node-config/node-config/wiki/Asynchronous-Configurations) for that. 
+
+Note you'll need to call `resolveAsyncConfigs()` before the first call to `config.get()` because the config object becomes immutable at that time. 
 
 ## Including other files
 
