@@ -31,7 +31,9 @@ var newObject = config.util.extendDeep({}, baseObject, anotherObject);
 
 Return a deep copy of the specified object.
 
-This returns a raw version of the current config object, or any part of the config if provided, deeply copied without the `get`, `has` and `util` functions.  Deep copies are made of objects and arrays so you can do anything with the returned object without affecting the input object.
+This returns a new object with all elements copied from the specified
+object.  Deep copies are made of objects and arrays so you can do anything
+with the returned object without affecting the input object.
 
 <table>
 <tr><th>param</th><th>type</th><th>description</th></tr>
@@ -188,7 +190,7 @@ config.util.setModuleDefaults('MyModule', baseConfig)
 
 ## toObject(config)
 
-Returns a new deep copy of the current config object, or any part of the config if provided.
+Returns a raw version of the current config object, or any part of the config if provided, deeply copied without the `get`, `has` and `util` functions.
 
 If config is not provided (`undefined`), the current config object is dumped in its entirety.
 
