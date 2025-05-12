@@ -46,7 +46,7 @@ The ```qa``` configuration will be used in place of ```production```.
 
 ## NODE_CONFIG_DIR
 
-This contains the paths to the directories containing your [configuration files](https://github.com/lorenwest/node-config/wiki/Configuration-Files). You can pass multiple directories separated by ```:```. (like PATH environment variable). They  can be direct paths from the root, or relative paths if they begin with ```./``` or ```../```.  The default ```NODE_CONFIG_DIR``` is the ```/config``` directory under the *current working directory*, usually your application root - the value returned by ```process.cwd() + '/config'```.
+This contains the paths to the directories containing your [configuration files](https://github.com/lorenwest/node-config/wiki/Configuration-Files). You can pass multiple directories separated by the [path delimiter](https://nodejs.org/docs/latest/api/path.html#pathdelimiter) of the OS, which is ":" for Mac/Linux and ";" for Windows. The directories can be direct paths from the root, or relative paths if they begin with ```./``` or ```../```.  The default ```NODE_CONFIG_DIR``` is the ```/config``` directory under the *current working directory*, usually your application root - the value returned by ```process.cwd() + '/config'```.
 
 The current value of ```NODE_CONFIG_DIR``` is available in ```config.util.getEnv()```:
 ```javascript
