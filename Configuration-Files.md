@@ -171,7 +171,7 @@ Files ending in ```.js``` and ```.cjs``` (as of `3.4.0`) are loaded and run as a
 
 See [Special features for JavaScript configuration files](https://github.com/lorenwest/node-config/wiki/Special-features-for-JavaScript-configuration-files) for details.
 
-Please note that loading files as [ESM](https://nodejs.org/api/esm.html) is not yet supported. So `.mjs` and `.js` when `"type":"module"` or `--experimental-modules` will not work.
+Please note that loading files as [ESM](https://nodejs.org/api/esm.html) requires NodeJS 20 or later.
 
 ### CoffeeScript module - .coffee
 
