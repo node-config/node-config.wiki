@@ -39,6 +39,25 @@ module.exports = {
 
 Because the resolution of `fullName` is deferred, it would resolve to refer to the overridden first and last name.
 
+In addition to setting the `this` value of the function to the config option, it also receives two arguments: The config object is also available as the first argument, and the original, or parent, value of the current value is available as the second argument. This allows a defer function to reference it's own default value without creating an infinite loop. For example, perhaps in the `qa` environment you want to extend the "test" property which is defined as an array in `config/default.js`. Then you could use:
+
+```javascript
+// in config/default.js
+module.exports = {
+  "test": [ "a_string" ],
+}
+
+// in config/qa.js
+const defer = require('config/defer').deferConfig;
+
+// Extend the parent's array
+module.exports = {
+  test: defer(function (config, original) {
+    return original.concat('boom');
+  }),
+}
+```
+
 The use of [ECMAScript 5 getters](http://javascriptplayground.com/blog/2013/12/es5-getters-setters/) in JavaScript configurations is not supported.  Using deferred configuration values is the recommended alternative.
 
 ## Using process.stdout and other objects in JavaScript config files
