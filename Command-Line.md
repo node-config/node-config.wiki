@@ -1,4 +1,4 @@
-# Command Line Usage
+## Command Line Usage
 
 Convenience tool for exploration and debugging
 
@@ -16,14 +16,14 @@ Convenience tool for exploration and debugging
 
 available since 4.0.1
 
-## `check`
+### `check`
 
 Check is useful for CI/CD workflows, to avoid issues in production or in integration tests.
 
 This can be run with an enumeration of the environments your applications run in, and it will
 sequentially load each of the configurations and report an error if any parsing problems occur.
 
-## `dump`
+### `dump`
 
 Useful for triage situations. If you have an image that is misbehaving, verifying that the 
 canonical configuration is as expected is a useful triage tool. 
