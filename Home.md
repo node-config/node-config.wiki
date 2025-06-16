@@ -10,6 +10,8 @@
 
 * [Command Line Overrides](https://github.com/lorenwest/node-config/wiki/Command-Line-Overrides) - Specifying configurations when starting your app
 
+* [Command Line](https://github.com/lorenwest/node-config/wiki/Command-Line-Overrides) - invoking node-config from a shell, for CI/CD and triage purposes
+
 * [Multiple Node Instances](https://github.com/lorenwest/node-config/wiki/Multiple-Node-Instances) - When running multiple instances of your app
 
 * [Sub-Module Configuration](https://github.com/lorenwest/node-config/wiki/Sub-Module-Configuration) - Using node-config in your NPM module
