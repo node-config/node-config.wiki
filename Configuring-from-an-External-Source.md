@@ -10,7 +10,7 @@ For periodic changes such as data sourced from version control or a Raft protoco
   let all = lodash.merge({}, baseData));
 
   function onUpdate(externalData) {
-    // This would misbehave if values are reverted from the external source
+    // This would misbehave if values are removed from the external source, such as a rollback
     // lodash.merge(all, externalData); // No
 
     all = lodash.merge({}, baseData, externalData}); // Yes
