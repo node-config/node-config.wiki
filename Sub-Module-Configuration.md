@@ -40,13 +40,21 @@ Then do something like this where your configurations are passed in by the app:
 ```javascript
 function myModuleConstructor(configs) {
 
-  var myDefaultConfigs = {
+  let myDefaultConfigs = {
     param1: "value1",
     param2: 22
   };
 
+  // Or
+ 
+  const { Load } = require(require.resolve("config/lib/util"));
+  const loader = new Load({configDir: Path.join(__dirname, './config')});
+  
+  loader.scan()
+
+  myDefaultConfigs = loader.config;
+
   // Mixin configs that have been passed in, and make those my defaults
-  config.util.extendDeep(myDefaultConfigs, configs);
   config.util.setModuleDefaults('MyModule', myDefaultConfigs);
 }
 ```
