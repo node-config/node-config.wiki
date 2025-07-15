@@ -47,7 +47,7 @@ function myModuleConstructor(configs) {
 
   // Or
  
-  const { Load } = require(require.resolve("config/lib/util"));
+  const { Load } = require("config/lib/util");
   const loader = new Load({configDir: Path.join(__dirname, './config')});
   
   loader.scan()
