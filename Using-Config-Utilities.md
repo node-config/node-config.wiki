@@ -1,4 +1,4 @@
-Node-config comes with a handy set of utilities necessary for implementing node-config.  These utilities are exposed in the ```config.util``` object for use in your own applications.
+Node-config comes with a handy set of utilities necessary for implementing node-config.  These utilities are exposed in the lib/util.js file for use in your own anpplications, although one or two remain in ```config.util``` object for now.
 
 Below is a list of these utilities, in order of general usefulness - your mileage may vary.
 
@@ -68,22 +68,6 @@ var same = config.util.equalsDeep(myCustomer, customerCopy); // <-- true
 customerCopy.creditLimit = 7000;
 var same = config.util.equalsDeep(myCustomer, customerCopy); // <-- false
 ```
-
-## diffDeep(object1, object2, depth)
-
-Returns an object containing all elements that differ between two objects.
-
-It works best when object2 originated by deep copying object1, then
-changes were made to object2, and you want an object that would give you
-the changes made to object1 which resulted in object2.
-
-<table>
-<tr><th>param</th><th>type</th><th>description</th></tr>
-<tr><td>object1</td><td>object</td><td>The object to compare from</td></tr>
-<tr><td>object2</td><td>object</td><td>The object to compare with</td></tr>
-<tr><td>depth</td><td>integer</td><td>An optional depth to prevent recursion.  Default: 20.</td></tr>
-<tr><td>(return)</td><td>object</td><td>A differential object, which if extended onto object1 would result in object2.</td></tr>
-</table>
 
 ## makeImmutable(object, propertyName, propertyValue)
 
