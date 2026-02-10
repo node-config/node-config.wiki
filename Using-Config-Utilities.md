@@ -1,4 +1,4 @@
-Node-config comes with a handy set of utilities necessary for implementing node-config.  These utilities are exposed in the lib/util.js file for use in your own anpplications, although one or two remain in ```config.util``` object for now.
+Node-config comes with a handy set of utilities necessary for implementing node-config.  These utilities are exposed in the lib/util.js file for use in your own applications, although one or two remain in ```config.util``` object for now.
 
 Below is a list of these utilities, in order of general usefulness - your mileage may vary.
 
@@ -24,7 +24,7 @@ of the extending objects define the same key, then:
 The following example merges the contents of two objects into a new object.
 
 ```js
-var newObject = config.util.extendDeep({}, baseObject, anotherObject);
+var newObject = Util.extendDeep({}, baseObject, anotherObject);
 ```
 
 ## cloneDeep(copyFrom, depth)
@@ -45,7 +45,7 @@ with the returned object without affecting the input object.
 Example:
 
 ```js
-var copy = config.util.cloneDeep(fromObject);
+var copy = Util.cloneDeep(fromObject);
 ```
 
 ## equalsDeep(object1, object2, depth)
@@ -63,10 +63,10 @@ Return true if two objects have equal contents.
 Example:
 
 ```js
-var customerCopy = config.util.cloneDeep(myCustomer);
-var same = config.util.equalsDeep(myCustomer, customerCopy); // <-- true
+var customerCopy = Util.cloneDeep(myCustomer);
+var same = Util.equalsDeep(myCustomer, customerCopy); // <-- true
 customerCopy.creditLimit = 7000;
-var same = config.util.equalsDeep(myCustomer, customerCopy); // <-- false
+var same = Util.equalsDeep(myCustomer, customerCopy); // <-- false
 ```
 
 ## makeImmutable(object, propertyName, propertyValue)
@@ -118,7 +118,7 @@ Example:
 ```js
 var a = {hello:'world'};
 console.log ('Before hiding: ' + JSON.stringify(a));
-config.util.makeHidden(a, 'hello');
+Util.makeHidden(a, 'hello');
 console.log ('After hiding: ' + JSON.stringify(a));
 console.log ('Hidden, but still there: ' + a.hello);
 ```
@@ -145,32 +145,23 @@ Example:
 console.log('Configuration directory: ' + config.util.getEnv('NODE_CONFIG_DIR'));
 ```
 
-## loadFileConfigs(directory, options)
+## Loading Supplemental Configs from other directories
+
+This is mostly useful in combination with `setModuleDefaults`, but can also be used for some validation workflows.
+
+```js
+import { Load } from 'config/lib/util.js';
+
+...
+let options = Load.fromEnvironment().options;
+let newLoad = new Load({ ...options, configDir: 'node_modules/mymodule/config' });
+newLoad.scan();
+config.util.setModuleDefaults('MyModule', newLoad.config);
+```
 
 Reads the given directory using the same conventions as the main config directory (including environment variable reading, except for `NODE_CONFIG`) and returns an object with the result.
 
 If no directory is given, reads the standard config directory and parses `NODE_CONFIG`.
-
-This is useful for using with submodules, e.g.
-```js
-import config from 'config'
-const ourConfigDir = path.join(__dirname, 'config')
-const baseConfig = config.util.loadFileConfigs(ourConfigDir)
-config.util.setModuleDefaults('MyModule', baseConfig)
-```
-
-By default, all sources parsed as part of this operations are added to the global list of configuration Sources, despite not being added to the global configuration.
-
-This may, in turn, increase the memory footprint of your application if the utility is called repeatedly. You can disable this behaviour by passing an options object with the `skipConfigSources` flag set to `true`
-
-```js
-import config from 'config'
-const ourConfigDir = path.join(__dirname, 'config')
-const options = { skipConfigSources: true }
-const baseConfig = config.util.loadFileConfigs(ourConfigDir, options)
-config.util.setModuleDefaults('MyModule', baseConfig)
-```
-
 
 ## toObject(config)
 
