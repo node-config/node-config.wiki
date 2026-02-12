@@ -1,4 +1,4 @@
-Files ending in ```.js``` and ```.cjs``` (as of `3.4.0`) are loaded and run as a CommonJS JavaScript module.  The module must export the configuration object. Some folks appreciate the ability to compute configurations, others feel it's not the right thing to do.  It's nice to live in a world with choice.  
+Files ending in ```.js``` and ```.cjs``` (as of `4.0`) are loaded and run as a CommonJS JavaScript module.  The module must export the configuration object. Some folks appreciate the ability to compute configurations, others feel it's not the right thing to do.  It's nice to live in a world with choice.  
 
 JavaScript modules support the ability to have "deferred" and "raw" values.
 
@@ -17,7 +17,7 @@ Example:
 ```javascript
 // In default.js
 // using defer functions is optional. See example and docs below.
-module.exports = function ({defer} => ({
+module.exports = ({defer} => ({
   firstName: undefined,
   lastName: undefined,
   fullName: defer(function() { // Using 'this'
@@ -49,27 +49,56 @@ module.exports = {
 // in config/qa.js
 
 // Extend the parent's array
-module.exports = ({defer} => ({
+module.exports = ({defer}) => ({
   test: defer((config, original) => original.concat('boom'))
 });
 ```
 
 The use of [ECMAScript 5 getters](http://javascriptplayground.com/blog/2013/12/es5-getters-setters/) in JavaScript configurations is not supported.  Using deferred configuration values is the recommended alternative.
 
-## Using process.stdout and other objects in JavaScript config files
-
-There may be instances where you would like to place a complex object like `process.stdout` into your configuration file, e.g. logging configuration. But node-config achieves its useful functionality by modifying the config object prototypes then making them immutable - not ideal for `process.stdout`! But you can still achieve the goal by using the `raw` functionality like so:
-```javascript
-const raw = require('config/raw').raw;
-
-module.exports = {
-  logOutputStream: raw(process.stdout)
-};
-```
-
 ## Promises and async functions
 
 defer() now accepts async functions. 
+
+**Important!** - Never call `config.get` before `resolveAsyncConfigs`
+
+```
+const promise = fetch('/config/services')
+  .then(res => res.json());  // Promise example
+
+async function dbSecrets(config, original) {
+  const doc = await db.collection('config').findOne({service: 'node'});
+  return doc.secretKeys;
+}
+
+module.exports = ({defer}) => ){
+  mode: 'dev',  // unrelated value
+  fromUrl: defer(() => fetchRequest),
+  fromDatabase: defer(dbSecrets),
+});
+```
+
+### Resolving async configurations
+
+**Important!** - Never call `config.get` before `resolveAsyncConfigs`
+
+It will cause the config object to freeze and will make resolving values impossible.
+
+```
+const { Util } = require('config/lib/util');
+const config = require('config');
+
+Util.resolveAsyncConfigs(config)
+  .then(config => require('./main.js'));
+
+// OR - equivalent to:
+
+(async function() {
+  await Util.resolveAsyncConfigs(config);
+  await import('./main.js');
+})();
+```
+**Note**: support of advance syntax will depend on your node version and/or babel configurations
 
 **Note** you'll need to call `Util.resolveAsyncConfigs()` before the first call to `config.get()` in order to ensure the promises are resolved, because the config object becomes immutable at that time. 
 
@@ -82,3 +111,14 @@ config = {
       // Load credit configs externally
     credit: JSON.parse(fs.readFileSync('./currentCreditPolicy.json'))
 }
+
+## Using process.stdout and other objects in JavaScript config files
+
+There may be instances where you would like to place a complex object like `process.stdout` into your configuration file, e.g. logging configuration. But node-config achieves its useful functionality by modifying the config object prototypes then making them immutable - not ideal for `process.stdout`! But you can still achieve the goal by using the `raw` functionality like so:
+```javascript
+const raw = require('config/raw').raw;
+
+module.exports = {
+  logOutputStream: raw(process.stdout)
+};
+```
