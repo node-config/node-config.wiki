@@ -2,7 +2,7 @@ Files ending in ```.js``` and ```.cjs``` (as of `3.4.0`) are loaded and run as a
 
 JavaScript modules support the ability to have "deferred" and "raw" values.
 
-Loading files as [ESM](https://nodejs.org/api/esm.html) is not yet supported. So `.mjs` or `.js` when `"type":"module"` or `--experimental-modules` will not work.
+Loading files as [ESM](https://nodejs.org/api/esm.html) is a work in progress. Top level async will not work, but as of 4.3.0 other cases may function properly. Full support is not anticipated until 5.0 at the earliest.
 
 ## Deferred values in JavaScript configuration files 
 
@@ -17,15 +17,14 @@ Example:
 ```javascript
 // In default.js
 // using defer functions is optional. See example and docs below.
-var defer = require('config/defer').deferConfig;
-
-module.exports = {
-  firstName : undefined,
+module.exports = function ({defer} => ({
+  firstName: undefined,
   lastName: undefined,
-  fullName : defer(function ()  {
-    return this.firstName+' '+this.lastName;
-  })
-} 
+  fullName: defer(function() { // Using 'this'
+    return this.firstName + ' ' + this.lastName;
+  }),
+  arrow: defer((config) => config.firstName + ' ' + config.lastName),
+}); 
 ```
 
 Then in `config/production.js`:
@@ -48,14 +47,11 @@ module.exports = {
 }
 
 // in config/qa.js
-const defer = require('config/defer').deferConfig;
 
 // Extend the parent's array
-module.exports = {
-  test: defer(function (config, original) {
-    return original.concat('boom');
-  }),
-}
+module.exports = ({defer} => ({
+  test: defer((config, original) => original.concat('boom'))
+});
 ```
 
 The use of [ECMAScript 5 getters](http://javascriptplayground.com/blog/2013/12/es5-getters-setters/) in JavaScript configurations is not supported.  Using deferred configuration values is the recommended alternative.
@@ -73,9 +69,9 @@ module.exports = {
 
 ## Promises and async functions
 
-If you would like to resolve a config value asychronously, see [asyncConfig](https://github.com/node-config/node-config/wiki/Asynchronous-Configurations) for that. 
+defer() now accepts async functions. 
 
-Note you'll need to call `resolveAsyncConfigs()` before the first call to `config.get()` because the config object becomes immutable at that time. 
+**Note** you'll need to call `Util.resolveAsyncConfigs()` before the first call to `config.get()` in order to ensure the promises are resolved, because the config object becomes immutable at that time. 
 
 ## Including other files
 
