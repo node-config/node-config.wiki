@@ -116,9 +116,7 @@ config = {
 
 There may be instances where you would like to place a complex object like `process.stdout` into your configuration file, e.g. logging configuration. But node-config achieves its useful functionality by modifying the config object prototypes then making them immutable - not ideal for `process.stdout`! But you can still achieve the goal by using the `raw` functionality like so:
 ```javascript
-const raw = require('config/raw').raw;
-
-module.exports = {
+module.exports = ({ raw }) => ({
   logOutputStream: raw(process.stdout)
-};
+});
 ```
