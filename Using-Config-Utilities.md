@@ -155,8 +155,8 @@ import { Load } from 'config/lib/util.js';
 ...
 let options = Load.fromEnvironment().options;
 let newLoad = new Load({ ...options, configDir: 'node_modules/mymodule/config' });
-newLoad.scan();
-config.util.setModuleDefaults('MyModule', newLoad.config);
+
+config.util.setModuleDefaults('MyModule', newLoad.scan());
 ```
 
 Reads the given directory using the same conventions as the main config directory (including environment variable reading, except for `NODE_CONFIG`) and returns an object with the result.
