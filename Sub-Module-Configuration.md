@@ -49,10 +49,8 @@ function myModuleConstructor(configs) {
  
   const { Load } = require("config/lib/util");
   const loader = new Load({configDir: Path.join(__dirname, './config')});
-  
-  loader.scan()
 
-  myDefaultConfigs = loader.config;
+  myDefaultConfigs = loader.scan();
 
   // Mixin configs that have been passed in, and make those my defaults
   config.util.setModuleDefaults('MyModule', myDefaultConfigs);
