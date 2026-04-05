@@ -17,7 +17,7 @@ Example:
 ```javascript
 // In default.js
 // using defer functions is optional. See example and docs below.
-module.exports = ({defer} => ({
+module.exports = ({defer}) => ({
   firstName: undefined,
   lastName: undefined,
   fullName: defer(function() { // Using 'this'
@@ -71,7 +71,7 @@ async function dbSecrets(config, original) {
   return doc.secretKeys;
 }
 
-module.exports = ({defer}) => ){
+module.exports = ({defer}) => ({
   mode: 'dev',  // unrelated value
   fromUrl: defer(() => fetchRequest),
   fromDatabase: defer(dbSecrets),
